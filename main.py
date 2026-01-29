@@ -23,3 +23,21 @@ class Exam(ABC):
     @property
     def exam_date(self):
         return self.__exam_date
+    
+    @abstractmethod
+    def calculate_grade(self):
+        pass
+
+
+class MathExam(Exam):
+    def __init__(self, student_name, exam_date, correct_answers, total_questions):
+        super().__init__(student_name, exam_date)
+        self.correct_answers = correct_answers
+        self.total_questions = total_questions
+
+    def calculate_grade(self):
+        percentage = (self.correct_answers / self.total_questions) * 100
+        self.score = percentage
+        return self.__convert_to_letter(percentage)
+
+
